@@ -1,65 +1,98 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+
+export default function LoginPage() {
+  const router = useRouter();
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    router.push("/main");
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="min-h-screen flex flex-col justify-center items-center bg-gradient-to-br from-[#ffdde1] to-[#ee9ca7] p-5">
+      <div className="text-center mb-6">
+        <img
+          src="/logo.png"
+          alt="CustomiMe Logo"
+          className="w-20 h-20 rounded-2xl shadow-md object-cover mx-auto"
+          onError={(e) =>
+            (e.currentTarget.src =
+              "https://via.placeholder.com/80/f1a9b3/ffffff?text=Logo")
+          }
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+        <h1 className="text-white text-3xl font-bold mt-4 tracking-wide drop-shadow-md">
+          CustomiMe
+        </h1>
+      </div>
+
+      <div className="bg-white p-10 rounded-2xl shadow-xl w-full max-w-[350px]">
+        <form onSubmit={handleLogin} className="flex flex-col gap-4">
+          <div>
+            <input
+              type="email"
+              placeholder="이메일 아이디"
+              required
+              className="w-full p-3 border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:border-[#ee9ca7] focus:bg-white transition-colors"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          </div>
+          <div>
+            <input
+              type="password"
+              placeholder="비밀번호"
+              required
+              className="w-full p-3 border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:border-[#ee9ca7] focus:bg-white transition-colors"
+            />
+          </div>
+          <button
+            type="submit"
+            className="w-full p-3 bg-[#f1a9b3] text-white rounded-lg font-bold hover:bg-[#e58b96] transition-colors mt-2"
           >
-            Documentation
-          </a>
+            로그인
+          </button>
+        </form>
+
+        <div className="flex items-center my-6 text-gray-400 text-sm">
+          <div className="flex-1 border-b border-gray-200"></div>
+          <span className="mx-3">또는</span>
+          <div className="flex-1 border-b border-gray-200"></div>
         </div>
-      </main>
+
+        <button className="w-full p-3 bg-white border border-gray-300 text-gray-600 rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-gray-50 transition-colors">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg"
+            alt="Google Logo"
+            className="w-5 h-5"
+          />
+          Google 계정으로 계속하기
+        </button>
+
+        {/* 🚀 수정된 경로 적용 */}
+        <div className="mt-6 text-center text-sm text-gray-500">
+          <Link
+            href="/find/find-id"
+            className="hover:text-[#e58b96] mx-2 transition-colors"
+          >
+            아이디 찾기
+          </Link>{" "}
+          |
+          <Link
+            href="/find/find-pw"
+            className="hover:text-[#e58b96] mx-2 transition-colors"
+          >
+            비밀번호 찾기
+          </Link>{" "}
+          |
+          <Link
+            href="/signup"
+            className="hover:text-[#e58b96] font-bold mx-2 transition-colors"
+          >
+            회원가입
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }
